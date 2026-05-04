@@ -354,4 +354,4 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ---
 
-**Made with ❤️ by Santhosh Kumar N — SRM Institute of Science and Technology**
+**Made with ❤️ by Santhosh Kumar D — SRM Institute of Science and Technology**
