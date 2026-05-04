@@ -239,3 +239,7 @@ security_audit.log
 "plant_disease_detection_v1.zip" 
 "*.tar" 
 "*.zip" 
+push.ps1 
+push_v3.ps1 
+push_v4.ps1 
+push_exact.bat 
