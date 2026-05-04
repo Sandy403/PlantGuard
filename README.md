@@ -1,521 +1,357 @@
-# 🌱 Plant Disease Detection System
+# 🌱 PlantGuard — AI-Powered Plant Disease Detection System
 
-A modern, production-ready plant disease detection application that uses deep learning to identify plant diseases from leaf images. Built with FastAPI backend and React TypeScript frontend, this system can detect diseases across multiple plant species including Apple, Corn, Grape, Potato, Tomato, Mango, Citrus, and Rice.
+> An end-to-end deep learning system for real-time plant disease detection with NVIDIA Triton Inference Server and Generative AI integration.
+
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-green)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-18-blue)](https://reactjs.org)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.13-orange)](https://tensorflow.org)
+[![Docker](https://img.shields.io/badge/Docker-Compose-blue)](https://docker.com)
+[![NVIDIA Triton](https://img.shields.io/badge/NVIDIA-Triton-green)](https://developer.nvidia.com/triton-inference-server)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
+---
+
+## 📌 Overview
+
+**PlantGuard** is a production-ready, full-stack plant disease detection system that combines:
+
+- 🧠 **EfficientNetB0** deep learning model with **97.26% validation accuracy**
+- ⚡ **NVIDIA Triton Inference Server** for GPU-accelerated ONNX model serving
+- 🤖 **Groq API (Llama 3.1 8B)** for AI-generated treatment recommendations
+- 🐳 **Docker Compose** containerization with 3 services
+- 🌐 **React TypeScript** frontend + **FastAPI** Python backend
+
+**Developed by:** Santhosh Kumar N  
+**Institution:** SRM Institute of Science and Technology, Kattankulathur  
+**Department:** Computer Science with Artificial Intelligence and Machine Learning  
+**Email:** sd8663@srmist.edu.in  
+**GitHub:** [Sandy403/PlantGuard](https://github.com/Sandy403/PlantGuard)
+
+---
 
 ## ✨ Features
 
-- **🎯 AI-Powered Detection**: Deep learning model trained on 30+ plant disease classes
-- **🖼️ Image Upload**: Drag-and-drop interface for easy image submission
-- **⚡ Fast Predictions**: Real-time disease classification with confidence scores
-- **🔄 Multiple Model Support**: TensorFlow, PyTorch, and ONNX inference adapters
-- **🌐 Modern Web Interface**: React + TypeScript frontend with responsive design
-- **🚀 Production Ready**: FastAPI backend with comprehensive testing and monitoring
-- **☁️ Cloud Deployment**: Ready for deployment on Render (backend) and Vercel (frontend)
-- **🔒 Secure**: Built-in rate limiting, CORS protection, and input validation
+- 🎯 **97.26% Accuracy** — EfficientNetB0 fine-tuned on PlantVillage dataset
+- 🖼️ **Drag & Drop Upload** — Easy image submission interface
+- ⚡ **GPU-Accelerated Inference** — NVIDIA Triton Inference Server with CUDA 13.0
+- 🤖 **AI Advisory** — Groq LLM generates cause, symptoms, treatment & prevention
+- 🔄 **ONNX Model Export** — Optimized for Triton deployment
+- 🐳 **Fully Containerized** — Docker Compose with 3 services
+- 🔒 **Secure** — Rate limiting, CORS protection, input validation
 
-## 🏗️ Project Structure
+---
+
+## 🏗️ System Architecture
 
 ```
-Plant Disease Detection/
-├── 📊 PlantDiseaseDetection.ipynb    # Model training notebook
-├── 🚀 backend/                       # FastAPI backend application
-│   ├── app/                         # Main application code
-│   ├── models/                      # Trained ML models
-│   └── tests/                       # Backend tests
-├── 🌐 frontend/                      # React TypeScript frontend
-│   ├── src/                         # Frontend source code
-│   └── public/                      # Static assets
-├── 🤖 ML_Model/                      # Model artifacts and test images
-└── 📜 scripts/                       # Utility scripts
+User (Browser)
+     ↓
+React TypeScript Frontend (Port 3000)
+     ↓
+FastAPI Python Backend (Port 8000)
+     ↓              ↓
+NVIDIA Triton    Groq API
+Inference Server (Llama 3.1 8B)
+(Port 8900)
+     ↓
+EfficientNetB0
+ONNX Model
+(GPU/CUDA)
 ```
 
-## 🎯 Supported Plant Diseases
+---
 
-The model can detect **30+ diseases** across multiple plant species:
+## 🎯 Supported Plant Diseases (15 Classes)
 
-### 🍎 Apple
+| Plant | Diseases |
+|-------|----------|
+| 🫑 Pepper | Bacterial Spot, Healthy |
+| 🥔 Potato | Early Blight, Late Blight, Healthy |
+| 🍅 Tomato | Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Septoria Leaf Spot, Spider Mites, Target Spot, Yellow Leaf Curl Virus, Mosaic Virus, Healthy |
 
-- Apple Scab, Black Rot, Cedar Apple Rust, Healthy
-
-### 🌽 Corn (Maize)
-
-- Cercospora Leaf Spot, Common Rust, Northern Leaf Blight, Healthy
-
-### 🍇 Grape
-
-- Black Rot, Esca (Black Measles), Leaf Blight, Healthy
-
-### 🥔 Potato
-
-- Early Blight, Late Blight, Healthy
-
-### 🍅 Tomato
-
-- Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Septoria Leaf Spot, Spider Mites, Target Spot, Yellow Leaf Curl Virus, Mosaic Virus, Healthy
-
-### 🥭 Other Crops
-
-- Mango Anthracnose, Citrus Canker, Rice Blast
+---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-
 - **React 18** with TypeScript
-- **Vite** for blazing fast development
-- **Tailwind CSS** for styling
-- **React Router** for navigation
-- **TanStack Query** for data fetching
+- **Vite** for fast development
+- **TailwindCSS** for styling
 - **React Dropzone** for file uploads
-- **Lucide Icons** for UI icons
 
 ### Backend
-
-- **FastAPI** for high-performance API
-- **Pydantic** for data validation
-- **Uvicorn/Gunicorn** for ASGI serving
-- **Redis** for caching and rate limiting
+- **FastAPI** Python API framework
+- **TensorFlow 2.13** + **Keras**
+- **ONNX Runtime** for model inference
 - **Pillow** for image processing
-- **Multi-model support** (TensorFlow, PyTorch, ONNX)
+- **Groq API** for LLM integration
+
+### Inference & Deployment
+- **NVIDIA Triton Inference Server 24.01**
+- **ONNX** model format
+- **Docker Compose** v3.8
+- **NVIDIA CUDA 13.0**
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- **Python 3.11+**
-- **Node.js 18+** and **npm**
-- **Git**
-- 4GB RAM minimum (8GB recommended)
+- Windows 11 / Ubuntu 22.04
+- NVIDIA GPU with CUDA support
+- Docker Desktop with GPU support
+- Node.js 18+
+- Python 3.11+
 
-### 1. Clone Repository
+### Option 1 — Pull from Docker Hub (Recommended)
 
 ```bash
-git clone https://github.com/pkparthk/Plant-Disease-Detection.git
-cd "Plant Disease Detection"
+# Pull images
+docker pull nightfury192/plant-disease-backend:v1.0
+docker pull nightfury192/plant-disease-frontend:v1.0
+docker pull nvcr.io/nvidia/tritonserver:24.01-py3
+
+# Create .env file
+echo "GROQ_API_KEY=your_groq_api_key" > .env
+
+# Run with docker-compose
+docker-compose up -d
 ```
 
-### 2. Backend Setup
+Access the app at: **http://localhost:3000**
+
+---
+
+### Option 2 — Run Locally (Development)
+
+#### 1. Clone Repository
+
+```bash
+git clone https://github.com/Sandy403/PlantGuard.git
+cd PlantGuard
+```
+
+#### 2. Backend Setup
 
 ```bash
 cd backend
-
-# Create virtual environment
 python -m venv venv
 
-# Activate virtual environment
-# Windows:
+# Windows
 venv\Scripts\activate
-# Linux/Mac:
+
+# Linux/Mac
 source venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
+```
 
-# Start the API server
+Create `backend/.env`:
+```ini
+CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+MODEL_PATH=models/plant_disease_model.h5
+CLASS_NAMES_PATH=models/class_names.json
+TRITON_URL=http://localhost:8900
+GROQ_API_KEY=your_groq_api_key_here
+LLM_MODEL=llama-3.1-8b-instant
+```
+
+Start backend:
+```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### 3. Frontend Setup
+#### 3. Frontend Setup
 
 ```bash
 cd frontend
-
-# Install dependencies
 npm install
+```
 
-# Start development server
+Create `frontend/.env`:
+```ini
+VITE_API_URL=http://localhost:8000
+```
+
+Start frontend:
+```bash
 npm run dev
 ```
 
-### 4. Access the Application
-
-- **Frontend**: http://localhost:5173 (Vite dev server)
-- **Backend API**: http://localhost:8000
-- **API Documentation**: http://localhost:8000/docs
-- **Health Check**: http://localhost:8000/health
-
-### 5. Test the Application
-
-1. Open http://localhost:5173 in your browser
-2. Upload a plant leaf image using drag-and-drop
-3. View AI prediction results with confidence scores
-
-## 📊 Model Training & Development
-
-### Training Notebook
-
-The `PlantDiseaseDetection.ipynb` notebook contains the complete model training pipeline:
+#### 4. Start Triton Inference Server
 
 ```bash
-# Install Jupyter if not already installed
-pip install jupyter notebook
+docker run --gpus all --rm -d \
+  --name triton_server \
+  -p 8900:8000 -p 8901:8001 -p 8902:8002 \
+  -v ./triton_models:/models \
+  nvcr.io/nvidia/tritonserver:24.01-py3 \
+  tritonserver --model-repository=/models
+```
 
-# Launch the training notebook
+#### 5. Access the Application
+
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:5175 |
+| Backend API | http://localhost:8000 |
+| API Docs (Swagger) | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
+| Triton Metrics | http://localhost:8902/metrics |
+
+---
+
+## 📊 Model Training
+
+The model was trained using a two-phase transfer learning strategy:
+
+```bash
+# Install Jupyter
+pip install jupyter
+
+# Launch training notebook
 jupyter notebook PlantDiseaseDetection.ipynb
 ```
 
-**Notebook Contents:**
+**Training Configuration:**
+- Base Model: EfficientNetB0 (ImageNet pretrained)
+- Dataset: PlantVillage (~690MB, 15 classes)
+- Phase 1: 5 epochs (frozen base layers)
+- Phase 2: 5 epochs (fine-tune last 20 layers)
+- Batch Size: 16 (optimized for 6GB VRAM)
+- Final Accuracy: **97.26%**
+- GPU: NVIDIA RTX 3050 (CUDA 13.0)
 
-- 📈 Data loading and preprocessing with augmentation
-- 🏗️ CNN model architecture with transfer learning
-- 🎯 Training loop with validation monitoring
-- 💾 Model export to multiple formats (H5, Keras, SavedModel)
-- 📊 Performance evaluation and visualization
+---
 
-### Training Scripts
-
-Additional utilities in `scripts/` directory:
-
-```bash
-# Enhanced model creation
-python scripts/create_improved_model.py
-
-# Quick model evaluation
-python scripts/quick_eval.py
-
-# Dataset expansion tools
-python scripts/expand_diseases.py
-
-# Comprehensive evaluation
-python scripts/evaluate.py
-```
-
-## 📋 Development Setup
-
-### Local Development (Without Docker)
-
-#### Backend Setup
+## 🔄 ONNX Export for Triton
 
 ```bash
-cd backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-pip install -r requirements-deploy.txt
-
-# Start development server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python scripts/convert_to_onnx.py
 ```
 
-#### Frontend Setup
+This exports the trained `.h5` model to ONNX format and places it in the Triton model repository at `triton_models/plant_disease/1/model.onnx`.
+
+---
+
+## 🐳 Docker Compose Deployment
 
 ```bash
-cd frontend
+# Build all services
+docker-compose build
 
-# Install dependencies
-npm install
+# Start all services
+docker-compose up -d
 
-# Start development server
-npm run dev
+# Check status
+docker-compose ps
+
+# Stop all services
+docker-compose down
 ```
 
-#### Frontend
+**Services:**
+| Service | Image | Port |
+|---------|-------|------|
+| triton | nvcr.io/nvidia/tritonserver:24.01-py3 | 8900 |
+| backend | nightfury192/plant-disease-backend:v1.0 | 8080 |
+| frontend | nightfury192/plant-disease-frontend:v1.0 | 3000 |
 
-```bash
-cd frontend
+---
 
-# Build
-npm run build
-```
+## 📡 API Endpoints
 
-## 🔧 Advanced Configuration
-
-### Environment Variables
-
-Create a `.env` file in the backend directory:
-
-```bash
-# backend/.env
-ENVIRONMENT=development
-LOG_LEVEL=debug
-MODEL_PATH=models/best_model.h5
-CORS_ORIGINS=http://localhost:5173, http://localhost:3000
-MAX_FILE_SIZE=10485760  # 10MB in bytes
-RATE_LIMIT_REQUESTS=100
-RATE_LIMIT_WINDOW=60
-```
-
-### Supported Model Formats
-
-The application supports multiple ML frameworks through adapters:
-
-- **TensorFlow**: `.h5`, `.keras`, SavedModel directory
-- **PyTorch**: `.pth`, `.pt` (coming soon)
-- **ONNX**: `.onnx` (coming soon)
-
-### Model File Structure
-
-```bash
-backend/models/
-├── best_model.h5          # Main TensorFlow model
-├── class_mapping.json     # Class index mappings
-├── class_names.txt        # Human-readable labels
-└── tensorflow_model/      # SavedModel format
-    ├── saved_model.pb
-    ├── assets/
-    └── variables/
-```
-
-## ☁️ Cloud Deployment
-
-### Backend Deployment (Render)
-
-The backend is configured for deployment on Render using `render.yaml`:
-
-1. Fork this repository to your GitHub account
-2. Connect your GitHub account to Render
-3. Create a new Web Service from your forked repository
-4. Render will automatically deploy using the configuration in `render.yaml`
-
-**Environment Variables for Render:**
-
-- `ENVIRONMENT`: production
-- `MODEL_PATH`: models/best_model.h5
-- `CORS_ORIGINS`: Your frontend URL
-- `LOG_LEVEL`: info
-
-### Frontend Deployment (Vercel)
-
-The frontend is configured for deployment on Vercel using `vercel.json`:
-
-1. Install Vercel CLI: `npm install -g vercel`
-2. Navigate to frontend directory: `cd frontend`
-3. Deploy: `vercel --prod`
-
-Alternatively, connect your GitHub repository to Vercel dashboard for automatic deployments.
-
-### Service Profiles
-
-- **Default**: Core services (frontend, backend, redis)
-- **database**: Add PostgreSQL for data persistence
-- **monitoring**: Add Prometheus and Grafana
-- **production**: Production-optimized settings
-
-## 📊 Performance & Monitoring
-
-### Health Checks
-
-The API provides health monitoring endpoints:
-
-```bash
-# Check application health
-curl http://localhost:8000/api/health
-
-# Get model information
-curl http://localhost:8000/model/info
-```
-
-### Performance Metrics
-
-- **Prediction Latency**: ~100-500ms (CPU), ~50-200ms (GPU)
-- **Supported Image Formats**: JPG, PNG, JPEG
-- **Max Image Size**: 10MB
-- **Model Size**: ~85MB (TensorFlow H5 format)
-- **Classes Supported**: 30+ plant disease types
-
-### Logging
-
-The application includes structured logging:
-
-- Request/response logging
-- Error tracking with stack traces
-- Performance timing
-- Model prediction confidence scores
-
-## 🔐 Security Features
-
-### Input Validation
-
-- File type verification (images only)
-- File size limits (10MB maximum)
-- Image format validation
-- Content-type verification
-
-### API Security
-
-- CORS configuration for cross-origin requests
-- Rate limiting (configurable)
-- Input sanitization
-- Error message sanitization
-
-## 🧪 Testing
-
-### Running Tests
-
-**Backend Tests:**
-
-```bash
-cd backend
-
-# Run all tests
-pytest
-```
-
-**Frontend Tests:**
-
-```bash
-cd frontend
-
-# Run all tests
-npm test
-
-# Run with coverage
-npm run test:coverage
-```
-
-### Test Structure
-
-- `backend/tests/` - Backend API and model tests
-- `frontend/src/__tests__/` - Frontend component tests
-
-## 🤝 Contributing
-
-### Development Workflow
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Make changes and add tests
-4. Ensure all tests pass: `npm test && pytest`
-5. Commit with conventional commits: `git commit -m "feat: add amazing feature"`
-6. Push to branch: `git push origin feature/amazing-feature`
-7. Create Pull Request
-
-### Code Standards
-
-- TypeScript for frontend
-- Python type hints for backend
-- 100% test coverage for new features
-- ESLint/Prettier for frontend formatting
-- Black/isort for Python formatting
-
-### Commit Convention
-
-- `feat:` New features
-- `fix:` Bug fixes
-- `docs:` Documentation
-- `test:` Testing
-- `refactor:` Code refactoring
-- `perf:` Performance improvements
-
-## 📝 API Documentation
-
-### Endpoints
-
-#### Health Check
-
+### Health Check
 ```http
 GET /health
 ```
 
-Returns application health status.
-
-#### Model Information
-
+### Disease Prediction
 ```http
-GET /model/info
-```
-
-Returns model metadata and supported classes.
-
-#### Prediction
-
-```http
-POST /predict
+POST /api/predict
 Content-Type: multipart/form-data
 
-{
-  "file": <image_file>
-}
+file: <plant_leaf_image>
 ```
 
-Returns prediction results with confidence scores and treatment recommendations.
-
-### Response Format
-
+**Response:**
 ```json
 {
-  "predictions": [
-    {
-      "class": "Apple___healthy",
-      "confidence": 0.95,
-      "treatment": "No treatment needed - plant is healthy!"
-    }
-  ],
-  "top_prediction": "Apple___healthy",
-  "confidence": 0.95,
-  "processing_time": 0.123
+  "top_prediction": {
+    "disease": "Tomato_Late_blight",
+    "confidence": 99.5,
+    "plant": "Tomato",
+    "severity": "moderate"
+  },
+  "inference_ms": 142
 }
 ```
 
-## 🐛 Troubleshooting
+### AI Disease Insights
+```http
+POST /api/explain
+Content-Type: application/json
 
-### Common Issues
-
-#### Model Loading Errors
-
-```bash
-# Check if model files exist
-ls backend/models/
-
-# Verify TensorFlow model
-python -c "import tensorflow as tf; model = tf.keras.models.load_model('backend/models/best_model.h5'); print('Model loaded successfully')"
-
-# Check labels file
-cat backend/labels.json
+{
+  "disease_name": "Tomato Late Blight",
+  "confidence": 99.5
+}
 ```
 
-#### Backend Issues
-
-```bash
-# Check backend logs
-cd backend
-uvicorn app.main:app --reload --log-level debug
-
-# Test API directly
-curl http://localhost:8000/api/health
-curl http://localhost:8000/model/info
+**Response:**
+```json
+{
+  "disease_name": "Tomato Late Blight",
+  "cause": "Caused by the oomycete pathogen Phytophthora infestans",
+  "symptoms": ["Dark brown lesions", "White mold on leaf underside", "Rapid wilting"],
+  "treatment": ["Apply copper fungicide", "Remove infected plants", "Improve air circulation"],
+  "prevention": ["Avoid overhead watering", "Use resistant varieties", "Practice crop rotation"],
+  "severity": "High"
+}
 ```
 
-#### Frontend Issues
+---
 
-```bash
-# Check frontend console for errors
-cd frontend
-npm run dev
+## 📈 Performance Metrics
 
-# Build for production
-npm run build
-```
+| Metric | Value |
+|--------|-------|
+| Validation Accuracy | **97.26%** |
+| Disease Classes | 15 |
+| Inference Latency (Triton) | 115-165 ms |
+| ONNX Model Size | 16.5 MB |
+| GPU | NVIDIA RTX 3050 (6GB VRAM) |
+| CUDA Version | 13.0 |
 
-## 🤝 Contributing
+---
 
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+## 🔐 Environment Variables
 
-## 📞 Support
+| Variable | Description |
+|----------|-------------|
+| `GROQ_API_KEY` | Groq API key (free at console.groq.com) |
+| `MODEL_PATH` | Path to trained model .h5 file |
+| `TRITON_URL` | Triton server URL |
+| `CORS_ORIGINS` | Allowed frontend origins |
+| `LLM_MODEL` | Groq model name |
 
-- **Issues**: [GitHub Issues](https://github.com/pkparthk/Plant-Disease-Detection/issues)
-- **Repository**: [GitHub Repository](https://github.com/pkparthk/Plant-Disease-Detection)
+---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
+---
 
-**Made with ❤️ for plant health monitoring By Parth Kothari**
-## Docker Hub Integration
+## 🙏 Acknowledgements
 
-To run this project without building locally, you can pull the pre-built images from Docker Hub:
+- [PlantVillage Dataset](https://github.com/spMohanty/PlantVillage-Dataset) — Hughes & Salathé (2015)
+- [NVIDIA Triton Inference Server](https://developer.nvidia.com/triton-inference-server)
+- [Groq API](https://console.groq.com) — Llama 3.1 8B Instant
+- [EfficientNet](https://arxiv.org/abs/1905.11946) — Tan & Le (2019)
 
-``bash
-docker pull nightfury192/plant-disease-backend:latest
-docker pull nightfury192/plant-disease-frontend:latest
-docker pull nightfury192/plant-disease-triton:latest
-``
+---
+
+**Made with ❤️ by Santhosh Kumar N — SRM Institute of Science and Technology**
