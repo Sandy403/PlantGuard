@@ -236,3 +236,6 @@ security_audit.log
 *.local
 
 # Keep README, docs, source files tracked, but ignore generated artifacts.
+"plant_disease_detection_v1.zip" 
+"*.tar" 
+"*.zip" 
